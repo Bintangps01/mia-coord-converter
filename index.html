@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MIA Coords Converter</title>
+    <link rel="icon" href="assets/mine-in-abyss-logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <img class="logo" src="assets/mine-in-abyss-logo.svg" alt="Made in Abyss" />
+        <h1>Coordinates Converter</h1>
+      </header>
+      <p class="subtitle">
+        Converts between Minecraft vanilla coordinates and Mine in Abyss coordinates.
+      </p>
+
+      <form id="converterForm" class="card" autocomplete="off">
+        <div class="controls">
+          <label>
+            <span>Convert</span>
+            <select id="direction" name="direction">
+              <option value="vanillaToMia" selected>Vanilla → MIA</option>
+              <option value="miaToVanilla">MIA → Vanilla</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="grid">
+          <label>
+            <span id="inLabelX">Vanilla X</span>
+            <input id="inX" name="inX" type="number" inputmode="numeric" required />
+          </label>
+          <label>
+            <span id="inLabelY">Vanilla Y</span>
+            <input id="inY" name="inY" type="number" inputmode="numeric" required />
+          </label>
+          <label>
+            <span id="inLabelZ">Vanilla Z</span>
+            <input id="inZ" name="inZ" type="number" inputmode="numeric" required />
+          </label>
+        </div>
+
+        <button id="convertBtn" type="submit">Convert</button>
+
+        <div id="error" class="error" role="alert" aria-live="polite"></div>
+
+        <div class="result" aria-label="Converted coordinates">
+          <h2 id="outTitle">Mine in Abyss Coordinates</h2>
+          <div class="grid">
+            <div class="out">
+              <div class="outLabel">X</div>
+              <output id="outX">—</output>
+            </div>
+            <div class="out">
+              <div class="outLabel">Y</div>
+              <output id="outY">—</output>
+            </div>
+            <div class="out">
+              <div class="outLabel">Z</div>
+              <output id="outZ">—</output>
+            </div>
+          </div>
+
+          <button id="copyBtn" type="button">Copy</button>
+        </div>
+      </form>
+
+    </main>
+
+    <footer class="siteFooter">
+      <div class="siteFooterLeft">Made by Bintangps</div>
+      <div class="siteFooterCenter">This website is not affiliated with Mine in Abyss.</div>
+      <div class="siteFooterRight" aria-hidden="true"></div>
+    </footer>
+
+    <script src="script.js"></script>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>
